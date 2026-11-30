@@ -22,6 +22,11 @@ describe('LlmModelFactory', () => {
       'https://api.uberllm.dev/v1',
       'https://example.com',
       'actual-ai-tests',
+      'trustedrouter-api-key',
+      'trustedrouter-model',
+      'https://api.trustedrouter.com/v1',
+      'https://example.com',
+      'actual-ai-tests',
       'https://api.anthropic.com',
       'anthropic-api-key',
       'anthropic-model',
@@ -67,6 +72,13 @@ describe('LlmModelFactory', () => {
     const model = sut.create();
     expect(model).toBeDefined();
     expect(model.provider).toEqual('uberllm.chat');
+  });
+
+  it('should create a TrustedRouter model (OpenAI-compatible)', () => {
+    const sut = createSut('trustedrouter');
+    const model = sut.create();
+    expect(model).toBeDefined();
+    expect(model.provider).toEqual('trustedrouter.chat');
   });
 
   it('should create a Google Generative AI model', () => {
