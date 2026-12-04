@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { parseLlmResponse } from '../src/utils/json-utils';
 
 describe('parseLlmResponse', () => {

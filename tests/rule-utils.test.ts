@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import type { RuleEntity } from '@actual-app/core/src/types/models';
 import type { APICategoryEntity } from '@actual-app/core/src/server/api-models';
 import { transformRulesToDescriptions } from '../src/utils/rule-utils';

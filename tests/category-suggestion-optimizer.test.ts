@@ -1,3 +1,6 @@
+import {
+  beforeEach, describe, expect, it, test, vi,
+} from 'vitest';
 import { TransactionEntity } from '@actual-app/core/src/types/models';
 import SimilarityCalculator from '../src/similarity-calculator';
 import CategorySuggestionOptimizer from '../src/category-suggestion-optimizer';
@@ -67,7 +70,7 @@ describe('CategorySuggestionOptimizer', () => {
         transactions: [transaction2],
       });
 
-      jest.spyOn(similarityCalculator, 'calculateNameSimilarity').mockImplementation(
+      vi.spyOn(similarityCalculator, 'calculateNameSimilarity').mockImplementation(
         (name1, name2) => {
           if ((name1 === 'Amazon' && name2 === 'amazon.com')
               || (name1 === 'amazon.com' && name2 === 'Amazon')) {
@@ -117,7 +120,7 @@ describe('CategorySuggestionOptimizer', () => {
         transactions: [transaction2],
       });
 
-      jest.spyOn(similarityCalculator, 'calculateNameSimilarity').mockReturnValue(0.2);
+      vi.spyOn(similarityCalculator, 'calculateNameSimilarity').mockReturnValue(0.2);
 
       const result = optimizer.optimizeCategorySuggestions(suggestedCategories);
 
@@ -161,7 +164,7 @@ describe('CategorySuggestionOptimizer', () => {
         transactions: [transaction3],
       });
 
-      jest.spyOn(similarityCalculator, 'calculateNameSimilarity').mockImplementation(
+      vi.spyOn(similarityCalculator, 'calculateNameSimilarity').mockImplementation(
         (name1, name2) => {
           if (name1.toLowerCase().includes('coffee') && name2.toLowerCase().includes('coffee')) {
             return 0.85;

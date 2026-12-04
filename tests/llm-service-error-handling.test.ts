@@ -1,3 +1,6 @@
+import {
+  afterEach, beforeEach, describe, expect, test, vi,
+} from 'vitest';
 import { LanguageModel } from 'ai';
 import { LlmModelFactoryI } from '../src/types';
 import RateLimiter from '../src/utils/rate-limiter';
@@ -6,7 +9,7 @@ describe('LlmService error handling', () => {
   const ORIGINAL_ENV = process.env;
 
   beforeEach(() => {
-    jest.resetModules();
+    vi.resetModules();
     process.env = { ...ORIGINAL_ENV };
   });
 
@@ -17,14 +20,14 @@ describe('LlmService error handling', () => {
   test('propagates provider/rate-limit errors (does not wrap as invalid response)', async () => {
     const rateLimitErr = Object.assign(new Error('Rate limit reached'), { statusCode: 429 });
 
-    jest.doMock('ai', () => ({
-      generateText: jest.fn().mockRejectedValue(rateLimitErr),
+    vi.doMock('ai', () => ({
+      generateText: vi.fn().mockRejectedValue(rateLimitErr),
     }));
 
     const LlmService = (await import('../src/llm-service')).default;
 
     const llmModelFactory: LlmModelFactoryI = {
-      create: () => ({}) as LanguageModel,
+      create: () => (({}) as LanguageModel),
       getProvider: () => 'groq',
       getModelProvider: () => 'groq',
     };
@@ -42,14 +45,14 @@ describe('LlmService error handling', () => {
   });
 
   test('reports a response that carries no category, quoting what came back', async () => {
-    jest.doMock('ai', () => ({
-      generateText: jest.fn().mockResolvedValue({ text: 'not json' }),
+    vi.doMock('ai', () => ({
+      generateText: vi.fn().mockResolvedValue({ text: 'not json' }),
     }));
 
     const LlmService = (await import('../src/llm-service')).default;
 
     const llmModelFactory: LlmModelFactoryI = {
-      create: () => ({}) as LanguageModel,
+      create: () => (({}) as LanguageModel),
       getProvider: () => 'groq',
       getModelProvider: () => 'groq',
     };

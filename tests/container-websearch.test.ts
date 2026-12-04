@@ -1,8 +1,12 @@
+import {
+  afterEach, beforeEach, describe, expect, test, vi,
+} from 'vitest';
+
 describe('container tool service wiring', () => {
   const ORIGINAL_ENV = process.env;
 
   beforeEach(() => {
-    jest.resetModules();
+    vi.resetModules();
     process.env = { ...ORIGINAL_ENV };
   });
 

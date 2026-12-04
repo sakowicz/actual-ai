@@ -1,13 +1,16 @@
+import {
+  afterEach, beforeEach, describe, expect, test, vi,
+} from 'vitest';
 import { LanguageModel } from 'ai';
 import { LlmModelFactoryI, UnifiedResponse } from '../src/types';
 import RateLimiter from '../src/utils/rate-limiter';
 
 async function askFallback(text: string): Promise<UnifiedResponse> {
-  jest.doMock('ai', () => ({ generateText: jest.fn().mockResolvedValue({ text }) }));
+  vi.doMock('ai', () => ({ generateText: vi.fn().mockResolvedValue({ text }) }));
 
   const LlmService = (await import('../src/llm-service')).default;
   const llmModelFactory: LlmModelFactoryI = {
-    create: () => ({}) as LanguageModel,
+    create: () => (({}) as LanguageModel),
     getProvider: () => 'ollama',
     getModelProvider: () => 'ollama',
   };
@@ -22,14 +25,14 @@ async function askFallback(text: string): Promise<UnifiedResponse> {
 
 describe('LlmService fallback response parsing', () => {
   beforeEach(() => {
-    jest.resetModules();
-    jest.spyOn(console, 'log').mockImplementation(() => undefined);
-    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    vi.resetModules();
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   test('accepts a bare category id', async () => {

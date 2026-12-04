@@ -1,3 +1,6 @@
+import {
+  beforeEach, describe, expect, it,
+} from 'vitest';
 import MockedLlmService from './mocked-llm-service';
 import GivenActualData from './given/given-actual-data';
 

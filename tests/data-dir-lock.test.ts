@@ -1,3 +1,6 @@
+import {
+  describe, expect, test, vi,
+} from 'vitest';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -19,24 +22,24 @@ function writeLock(dataDir: string, payload: Record<string, unknown>): void {
 function makeClient(
   overrides: Partial<Record<string, unknown>> = {},
 ): typeof import('@actual-app/api') {
-  const asyncNoop = jest.fn(async () => Promise.resolve());
+  const asyncNoop = vi.fn(async () => Promise.resolve());
   return {
     init: asyncNoop,
     downloadBudget: asyncNoop,
     shutdown: asyncNoop,
-    getCategoryGroups: jest.fn(),
-    getCategories: jest.fn(),
-    getPayees: jest.fn(),
-    getAccounts: jest.fn(),
-    getTransactions: jest.fn(),
-    getRules: jest.fn(),
-    getPayeeRules: jest.fn(),
-    createRule: jest.fn(),
-    updateTransaction: jest.fn(),
-    runBankSync: jest.fn(),
-    createCategory: jest.fn(),
-    createCategoryGroup: jest.fn(),
-    updateCategoryGroup: jest.fn(),
+    getCategoryGroups: vi.fn(),
+    getCategories: vi.fn(),
+    getPayees: vi.fn(),
+    getAccounts: vi.fn(),
+    getTransactions: vi.fn(),
+    getRules: vi.fn(),
+    getPayeeRules: vi.fn(),
+    createRule: vi.fn(),
+    updateTransaction: vi.fn(),
+    runBankSync: vi.fn(),
+    createCategory: vi.fn(),
+    createCategoryGroup: vi.fn(),
+    updateCategoryGroup: vi.fn(),
     ...overrides,
   } as unknown as typeof import('@actual-app/api');
 }
@@ -79,7 +82,7 @@ describe('ActualApiService dataDir lock', () => {
   test('releases the lock when the Actual client fails to initialize', async () => {
     const dataDir = makeTmpDir();
     const failing = makeService(dataDir, makeClient({
-      init: jest.fn(async () => Promise.reject(new Error('Authentication failed: network-failure'))),
+      init: vi.fn(async () => Promise.reject(new Error('Authentication failed: network-failure'))),
     }));
 
     await expect(failing.initializeApi()).rejects.toThrow(/Authentication failed/i);

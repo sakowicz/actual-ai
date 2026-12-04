@@ -1,12 +1,16 @@
+import type { Mock } from 'vitest';
+import {
+  describe, expect, test, vi,
+} from 'vitest';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import ActualApiService from '../src/actual-api-service';
 
-type InitMock = jest.Mock<Promise<void>, [Record<string, unknown>]>;
+type InitMock = Mock<(...args: [Record<string, unknown>]) => Promise<void>>;
 
 function makeClient(init: InitMock): typeof import('@actual-app/api') {
-  const asyncNoop = jest.fn(async () => Promise.resolve());
+  const asyncNoop = vi.fn(async () => Promise.resolve());
   return {
     init,
     downloadBudget: asyncNoop,
@@ -16,7 +20,7 @@ function makeClient(init: InitMock): typeof import('@actual-app/api') {
 
 async function initWith(password: string, sessionToken: string): Promise<InitMock> {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'actual-ai-auth-test-'));
-  const init: InitMock = jest.fn<Promise<void>, [Record<string, unknown>]>()
+  const init: InitMock = vi.fn<(...args: [Record<string, unknown>]) => Promise<void>>()
     .mockResolvedValue(undefined);
   const service = new ActualApiService(
     makeClient(init),

@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import ToolService from '../src/utils/tool-service';
 
 describe('ToolService.formatSearchResults', () => {

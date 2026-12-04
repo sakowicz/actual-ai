@@ -1,3 +1,6 @@
+import {
+  beforeEach, describe, expect, it,
+} from 'vitest';
 import SimilarityCalculator from '../src/similarity-calculator';
 
 describe('SimilarityCalculator', () => {

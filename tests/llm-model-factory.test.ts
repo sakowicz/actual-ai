@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import LlmModelFactory from '../src/llm-model-factory';
 
 describe('LlmModelFactory', () => {

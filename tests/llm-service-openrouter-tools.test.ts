@@ -1,28 +1,31 @@
+import {
+  afterEach, beforeEach, describe, expect, test, vi,
+} from 'vitest';
 import { LanguageModel } from 'ai';
 import { LlmModelFactoryI, ToolServiceI } from '../src/types';
 import RateLimiter from '../src/utils/rate-limiter';
 
 describe('LlmService OpenRouter tool-calling toggle', () => {
   beforeEach(() => {
-    jest.resetModules();
+    vi.resetModules();
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   test('disables tools for openrouter by default', async () => {
-    const generateTextMock = jest.fn().mockResolvedValue({
+    const generateTextMock = vi.fn().mockResolvedValue({
       text: '{"type":"existing","categoryId":"abc"}',
     });
-    jest.doMock('ai', () => ({
+    vi.doMock('ai', () => ({
       generateText: generateTextMock,
     }));
 
     const LlmService = (await import('../src/llm-service')).default;
 
     const llmModelFactory: LlmModelFactoryI = {
-      create: () => ({}) as LanguageModel,
+      create: () => (({}) as LanguageModel),
       getProvider: () => 'openrouter',
       getModelProvider: () => 'openrouter',
     };
@@ -49,17 +52,17 @@ describe('LlmService OpenRouter tool-calling toggle', () => {
   });
 
   test('enables tools for openrouter when configured', async () => {
-    const generateTextMock = jest.fn().mockResolvedValue({
+    const generateTextMock = vi.fn().mockResolvedValue({
       text: '{"type":"existing","categoryId":"abc"}',
     });
-    jest.doMock('ai', () => ({
+    vi.doMock('ai', () => ({
       generateText: generateTextMock,
     }));
 
     const LlmService = (await import('../src/llm-service')).default;
 
     const llmModelFactory: LlmModelFactoryI = {
-      create: () => ({}) as LanguageModel,
+      create: () => (({}) as LanguageModel),
       getProvider: () => 'openrouter',
       getModelProvider: () => 'openrouter',
     };

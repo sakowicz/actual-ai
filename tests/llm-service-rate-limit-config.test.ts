@@ -1,4 +1,9 @@
 /* eslint-disable no-new */
+import type { MockInstance } from 'vitest';
+
+import {
+  afterEach, beforeEach, describe, expect, it, vi,
+} from 'vitest';
 import { LanguageModel } from 'ai';
 import LlmService from '../src/llm-service';
 import { LlmModelFactoryI } from '../src/types';
@@ -6,22 +11,22 @@ import RateLimiter from '../src/utils/rate-limiter';
 import { PROVIDER_LIMITS } from '../src/utils/provider-limits';
 
 const buildFactory = (provider: string): LlmModelFactoryI => ({
-  create: () => ({}) as LanguageModel,
+  create: () => (({}) as LanguageModel),
   getProvider: () => provider,
   getModelProvider: () => provider,
 });
 
 describe('LlmService rate-limit configuration', () => {
-  let setProviderLimit: jest.SpyInstance;
-  let logSpy: jest.SpyInstance;
-  let warnSpy: jest.SpyInstance;
+  let setProviderLimit: MockInstance;
+  let logSpy: MockInstance;
+  let warnSpy: MockInstance;
   let rateLimiter: RateLimiter;
 
   beforeEach(() => {
     rateLimiter = new RateLimiter();
-    setProviderLimit = jest.spyOn(rateLimiter, 'setProviderLimit');
-    logSpy = jest.spyOn(console, 'log').mockImplementation(() => undefined);
-    warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    setProviderLimit = vi.spyOn(rateLimiter, 'setProviderLimit');
+    logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
   });
 
   afterEach(() => {

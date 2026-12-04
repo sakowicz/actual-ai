@@ -1,3 +1,7 @@
+import type { Mock } from 'vitest';
+import {
+  afterEach, beforeEach, describe, expect, test, vi,
+} from 'vitest';
 import { EventEmitter } from 'events';
 import { ChildProcess } from 'child_process';
 import ChildRunner, { isRunOnceChild, RUN_ONCE_ENV } from '../src/utils/child-run';
@@ -7,9 +11,9 @@ function fakeChild(): ChildProcess {
 }
 
 /** Hands out one fake child per call, so a test can drive each run's exit separately. */
-function spawnQueue(children: ChildProcess[]): jest.Mock<ChildProcess, []> {
+function spawnQueue(children: ChildProcess[]): Mock<(...args: []) => ChildProcess> {
   let index = 0;
-  return jest.fn<ChildProcess, []>(() => {
+  return vi.fn<(...args: []) => ChildProcess>(() => {
     const child = children[index];
     index += 1;
     return child;
@@ -18,12 +22,12 @@ function spawnQueue(children: ChildProcess[]): jest.Mock<ChildProcess, []> {
 
 describe('ChildRunner', () => {
   beforeEach(() => {
-    jest.spyOn(console, 'log').mockImplementation(() => undefined);
-    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   test('starts a run per schedule once the previous one finished', () => {
@@ -83,7 +87,7 @@ describe('ChildRunner', () => {
 describe('ChildRunner shutdown', () => {
   test('kills the running child so it cannot outlive the scheduler', () => {
     const child = fakeChild();
-    const kill = jest.fn();
+    const kill = vi.fn();
     child.kill = kill as unknown as ChildProcess['kill'];
     const runner = new ChildRunner(spawnQueue([child]));
 

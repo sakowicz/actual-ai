@@ -1,17 +1,20 @@
+import {
+  afterEach, beforeEach, describe, expect, test, vi,
+} from 'vitest';
 import { LanguageModel } from 'ai';
 import { LlmModelFactoryI } from '../src/types';
 import RateLimiter from '../src/utils/rate-limiter';
 
 async function callWith(temperature: number | undefined): Promise<{ temperature?: number }> {
-  const generateTextMock = jest.fn().mockResolvedValue({
+  const generateTextMock = vi.fn().mockResolvedValue({
     text: '{"type":"existing","categoryId":"abc"}',
   });
-  jest.doMock('ai', () => ({ generateText: generateTextMock }));
+  vi.doMock('ai', () => ({ generateText: generateTextMock }));
 
   const LlmService = (await import('../src/llm-service')).default;
 
   const llmModelFactory: LlmModelFactoryI = {
-    create: () => ({}) as LanguageModel,
+    create: () => (({}) as LanguageModel),
     getProvider: () => 'openai',
     getModelProvider: () => 'openai',
   };
@@ -33,11 +36,11 @@ async function callWith(temperature: number | undefined): Promise<{ temperature?
 
 describe('LlmService temperature', () => {
   beforeEach(() => {
-    jest.resetModules();
+    vi.resetModules();
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   test('keeps the built-in default when no temperature is configured', async () => {

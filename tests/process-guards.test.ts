@@ -1,3 +1,6 @@
+import {
+  afterEach, beforeEach, describe, expect, test, vi,
+} from 'vitest';
 import installProcessGuards from '../src/utils/process-guards';
 
 type Handler = (...args: unknown[]) => void;
@@ -5,7 +8,7 @@ type Handler = (...args: unknown[]) => void;
 function captureGuards(keepAlive: boolean): Map<string, Handler> {
   const handlers = new Map<string, Handler>();
   // Register against a spy so the real process keeps Jest's own handlers.
-  const onSpy = jest.spyOn(process, 'on').mockImplementation((
+  const onSpy = vi.spyOn(process, 'on').mockImplementation((
     event: string | symbol,
     listener: (...args: never[]) => void,
   ) => {
@@ -21,12 +24,12 @@ function captureGuards(keepAlive: boolean): Map<string, Handler> {
 
 describe('installProcessGuards', () => {
   beforeEach(() => {
-    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
     process.exitCode = undefined;
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
     process.exitCode = undefined;
   });
 

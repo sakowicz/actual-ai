@@ -1,3 +1,6 @@
+import {
+  describe, expect, test, vi,
+} from 'vitest';
 import { LanguageModel } from 'ai';
 import LlmService from '../src/llm-service';
 import { LlmModelFactoryI } from '../src/types';
@@ -8,7 +11,7 @@ type CallOptions = Parameters<LanguageModel['doGenerate']>[0];
 // Runs the real AI SDK against a fake model, so these tests see the options the provider would
 // turn into the HTTP request, after the SDK has applied its own defaults.
 async function requestSentWith(temperature: number | null | undefined): Promise<CallOptions> {
-  const doGenerate = jest.fn((_options: CallOptions) => Promise.resolve({
+  const doGenerate = vi.fn((_options: CallOptions) => Promise.resolve({
     text: '{"type":"existing","categoryId":"abc"}',
     finishReason: 'stop' as const,
     usage: { promptTokens: 1, completionTokens: 1 },

@@ -1,3 +1,6 @@
+import {
+  afterEach, beforeEach, describe, expect, it, vi,
+} from 'vitest';
 import ActualAiService from '../src/actual-ai';
 import TransactionService from '../src/transaction-service';
 import InMemoryActualApiService from './test-doubles/in-memory-actual-api-service';
@@ -19,7 +22,7 @@ import TransactionFilterer from '../src/transaction/transaction-filterer';
 
 // Create a reusable mock for isFeatureEnabled
 const originalIsFeatureEnabled = config.isFeatureEnabled;
-const mockIsFeatureEnabled = jest.spyOn(config, 'isFeatureEnabled');
+const mockIsFeatureEnabled = vi.spyOn(config, 'isFeatureEnabled');
 
 // Default to having rerunMissedTransactions off for most tests
 mockIsFeatureEnabled.mockImplementation((feature: string) => {
@@ -429,11 +432,11 @@ describe('ActualAiService', () => {
       if (feature === 'rerunMissedTransactions') return false;
       return originalIsFeatureEnabled(feature);
     });
-    jest.spyOn(inMemoryApiService, 'runBankSync').mockImplementation(() => {
+    vi.spyOn(inMemoryApiService, 'runBankSync').mockImplementation(() => {
       console.log('DRY RUN: Would run bank sync');
       return Promise.resolve();
     });
-    const logSpy = jest.spyOn(console, 'log').mockImplementation(() => undefined);
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
 
     // Act
     sut = new ActualAiService(
@@ -506,8 +509,8 @@ describe('ActualAiService', () => {
       return originalIsFeatureEnabled(feature);
     });
 
-    const createGroupSpy = jest.spyOn(inMemoryApiService, 'createCategoryGroup');
-    const createCategorySpy = jest.spyOn(inMemoryApiService, 'createCategory');
+    const createGroupSpy = vi.spyOn(inMemoryApiService, 'createCategoryGroup');
+    const createCategorySpy = vi.spyOn(inMemoryApiService, 'createCategory');
 
     sut = new ActualAiService(
       transactionService,
@@ -561,8 +564,8 @@ describe('ActualAiService', () => {
       return originalIsFeatureEnabled(feature);
     });
 
-    const askSpy = jest.spyOn(mockedLlmService, 'ask');
-    const createCategorySpy = jest.spyOn(inMemoryApiService, 'createCategory');
+    const askSpy = vi.spyOn(mockedLlmService, 'ask');
+    const createCategorySpy = vi.spyOn(inMemoryApiService, 'createCategory');
 
     sut = new ActualAiService(
       transactionService,

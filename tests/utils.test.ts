@@ -1,3 +1,6 @@
+import {
+  afterEach, describe, expect, it,
+} from 'vitest';
 import suppressConsoleLogsAsync from '../src/utils';
 
 describe('suppressConsoleLogsAsync', () => {

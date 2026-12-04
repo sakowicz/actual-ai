@@ -1,3 +1,6 @@
+import {
+  afterEach, describe, expect, it, vi,
+} from 'vitest';
 import { TransactionEntity, RuleEntity } from '@actual-app/core/src/types/models';
 import type { APICategoryGroupEntity } from '@actual-app/core/src/server/api-models';
 import fs from 'fs';
@@ -8,7 +11,7 @@ import handlebars from '../src/handlebars-helpers';
 import * as config from '../src/config';
 
 // Mock the isToolEnabled function
-jest.spyOn(config, 'isToolEnabled').mockReturnValue(false);
+vi.spyOn(config, 'isToolEnabled').mockReturnValue(false);
 
 describe('PromptGenerator', () => {
   const promptTemplate = fs.readFileSync('./src/templates/prompt.hbs', 'utf8').trim();
@@ -186,11 +189,11 @@ ANSWER BY A CATEGORY ID - DO NOT CREATE ENTIRE SENTENCE - DO NOT WRITE CATEGORY 
 
   describe('web search tool', () => {
     afterEach(() => {
-      jest.clearAllMocks();
+      vi.clearAllMocks();
     });
 
     it('should include web search tool message when webSearch is enabled', () => {
-      jest.spyOn(config, 'isToolEnabled').mockImplementation((tool) => tool === 'webSearch');
+      vi.spyOn(config, 'isToolEnabled').mockImplementation((tool) => tool === 'webSearch');
 
       const transaction = GivenActualData.createTransaction(
         '1',
@@ -212,7 +215,7 @@ ANSWER BY A CATEGORY ID - DO NOT CREATE ENTIRE SENTENCE - DO NOT WRITE CATEGORY 
     });
 
     it('should not include web search tool message when the tool is disabled', () => {
-      jest.spyOn(config, 'isToolEnabled').mockImplementation((_tool) => false);
+      vi.spyOn(config, 'isToolEnabled').mockImplementation((_tool) => false);
 
       const transaction = GivenActualData.createTransaction(
         '1',

@@ -1,9 +1,13 @@
+import {
+  afterEach, describe, expect, test, vi,
+} from 'vitest';
+
 describe('config feature env parsing', () => {
   const ORIGINAL_ENV = process.env;
 
   afterEach(() => {
     process.env = ORIGINAL_ENV;
-    jest.resetModules();
+    vi.resetModules();
   });
 
   test('supports ENABLED_FEATURES comma-separated list', async () => {

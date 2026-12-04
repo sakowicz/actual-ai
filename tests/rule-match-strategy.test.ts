@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import RuleMatchStrategy from '../src/transaction/processing-strategy/rule-match-strategy';
 import TagService from '../src/transaction/tag-service';
 import InMemoryActualApiService from './test-doubles/in-memory-actual-api-service';

@@ -1,3 +1,6 @@
+import {
+  afterEach, beforeEach, describe, expect, test, vi,
+} from 'vitest';
 import { TransactionEntity } from '@actual-app/core/src/types/models';
 import CategorySuggester from '../src/transaction/category-suggester';
 import CategorySuggestionOptimizer from '../src/category-suggestion-optimizer';
@@ -39,12 +42,12 @@ describe('CategorySuggester', () => {
       new CategorySuggestionOptimizer(new SimilarityCalculator()),
       new TagService('#actual-ai-miss', '#actual-ai'),
     );
-    jest.spyOn(console, 'log').mockImplementation(() => undefined);
-    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   test('reuses an existing category instead of creating a duplicate', async () => {
@@ -56,7 +59,7 @@ describe('CategorySuggester', () => {
       }],
     }];
     actualApiService.setCategoryGroups(groups);
-    const createCategory = jest.spyOn(actualApiService, 'createCategory');
+    const createCategory = vi.spyOn(actualApiService, 'createCategory');
 
     await categorySuggester.suggest(
       suggestions([{ name: 'utilities', groupName: 'Bills', transactionIds: ['t1'] }]),
@@ -72,7 +75,7 @@ describe('CategorySuggester', () => {
   test('creates a category only once when two suggestions resolve to the same one', async () => {
     const groups = [{ id: 'g1', name: 'Bills', categories: [] }];
     actualApiService.setCategoryGroups(groups);
-    const createCategory = jest.spyOn(actualApiService, 'createCategory');
+    const createCategory = vi.spyOn(actualApiService, 'createCategory');
 
     await categorySuggester.suggest(
       suggestions([
@@ -96,7 +99,7 @@ describe('CategorySuggester', () => {
     actualApiService.setCategories([{
       id: 'hidden-1', name: 'Utilities', group_id: 'g1', is_income: false,
     }]);
-    jest.spyOn(actualApiService, 'createCategory').mockRejectedValue(
+    vi.spyOn(actualApiService, 'createCategory').mockRejectedValue(
       new Error("Category 'Utilities' already exists in group 'g1'"),
     );
 

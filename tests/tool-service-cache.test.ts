@@ -1,3 +1,8 @@
+import type { MockInstance } from 'vitest';
+import {
+  afterEach, beforeEach, describe, expect, test, vi,
+} from 'vitest';
+
 type ToolExecute = (
   args: { query: string },
   options: never,
@@ -6,11 +11,11 @@ type ToolExecute = (
 /**
  * Builds a ToolService whose ValueSerp call is stubbed, so the tests exercise the cache only.
  */
-async function setUpWebSearch(): Promise<{ execute: ToolExecute; searchSpy: jest.SpyInstance }> {
+async function setUpWebSearch(): Promise<{ execute: ToolExecute; searchSpy: MockInstance }> {
   process.env.FEATURES = '["webSearch"]';
 
   const ToolService = (await import('../src/utils/tool-service')).default;
-  const searchSpy = jest.spyOn(
+  const searchSpy = vi.spyOn(
     ToolService.prototype as unknown as { performSearch: (query: string) => Promise<unknown> },
     'performSearch',
   ).mockResolvedValue({ organic_results: [{ title: 'T', snippet: 'S', link: 'L' }] });
@@ -30,13 +35,13 @@ describe('ToolService caching', () => {
   const ORIGINAL_ENV = process.env;
 
   beforeEach(() => {
-    jest.resetModules();
+    vi.resetModules();
     process.env = { ...ORIGINAL_ENV };
   });
 
   afterEach(() => {
     process.env = ORIGINAL_ENV;
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   test('webSearch results are cached per query', async () => {
@@ -53,7 +58,7 @@ describe('ToolService caching', () => {
   });
 
   test('cache entry expires after TTL', async () => {
-    const nowSpy = jest.spyOn(Date, 'now');
+    const nowSpy = vi.spyOn(Date, 'now');
     nowSpy.mockReturnValue(1_000);
 
     const { execute, searchSpy } = await setUpWebSearch();
