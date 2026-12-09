@@ -32,7 +32,7 @@ export default class LlmService implements LlmServiceI {
 
   private readonly requestyEnableToolCalling: boolean;
 
-  private readonly uberllmEnableToolCalling: boolean;
+  private readonly martllmEnableToolCalling: boolean;
 
   /** `undefined` only with LLM_TEMPERATURE=none, where the model is wrapped to omit it. */
   private readonly temperature: number | undefined;
@@ -46,7 +46,7 @@ export default class LlmService implements LlmServiceI {
       timeoutMs?: number;
       openrouterEnableToolCalling?: boolean;
       requestyEnableToolCalling?: boolean;
-      uberllmEnableToolCalling?: boolean;
+      martllmEnableToolCalling?: boolean;
       temperature?: number | null;
       requestsPerMinuteOverride?: number | null;
       tokensPerMinuteOverride?: number | null;
@@ -64,7 +64,7 @@ export default class LlmService implements LlmServiceI {
     this.timeoutMs = options?.timeoutMs ?? 120_000;
     this.openrouterEnableToolCalling = options?.openrouterEnableToolCalling ?? false;
     this.requestyEnableToolCalling = options?.requestyEnableToolCalling ?? false;
-    this.uberllmEnableToolCalling = options?.uberllmEnableToolCalling ?? false;
+    this.martllmEnableToolCalling = options?.martllmEnableToolCalling ?? false;
     this.temperature = options?.temperature === null ? undefined : (options?.temperature ?? 0.2);
 
     // Resolve effective rate limits per axis with trichotomy:
@@ -153,7 +153,7 @@ export default class LlmService implements LlmServiceI {
 
   /**
    * Ollama models cannot call tools at all, and OpenAI-compatible gateways (notably OpenRouter,
-   * Requesty and UberLLM) do it unreliably enough to produce malformed output. ToolService stays
+   * Requesty and MartLLM) do it unreliably enough to produce malformed output. ToolService stays
    * available either way for searches run before the prompt is built.
    */
   private supportsToolCalling(): boolean {
@@ -166,8 +166,8 @@ export default class LlmService implements LlmServiceI {
     if (this.provider === 'requesty') {
       return this.requestyEnableToolCalling;
     }
-    if (this.provider === 'uberllm') {
-      return this.uberllmEnableToolCalling;
+    if (this.provider === 'martllm') {
+      return this.martllmEnableToolCalling;
     }
     return true;
   }

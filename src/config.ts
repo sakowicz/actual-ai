@@ -14,7 +14,9 @@ export const budgetId = process.env.ACTUAL_BUDGET_ID ?? '';
 export const e2ePassword = process.env.ACTUAL_E2E_PASSWORD ?? '';
 export const cronSchedule = process.env.CLASSIFICATION_SCHEDULE_CRON ?? '';
 export const openrouterApiKey = process.env.OPENROUTER_API_KEY ?? '';
-export const llmProvider = process.env.LLM_PROVIDER ?? (openrouterApiKey ? 'openrouter' : 'openai');
+const rawLlmProvider = process.env.LLM_PROVIDER ?? (openrouterApiKey ? 'openrouter' : 'openai');
+// MartLLM was called UberLLM: LLM_PROVIDER=uberllm and the UBERLLM_* names below keep working.
+export const llmProvider = rawLlmProvider === 'uberllm' ? 'martllm' : rawLlmProvider;
 export const openaiBaseURL = process.env.OPENAI_BASE_URL ?? 'https://api.openai.com/v1';
 export const openaiApiKey = process.env.OPENAI_API_KEY ?? '';
 export const openaiModel = process.env.OPENAI_MODEL ?? 'gpt-4.1-mini';
@@ -27,18 +29,19 @@ export const requestyBaseURL = process.env.REQUESTY_BASE_URL ?? 'https://router.
 export const requestyModel = process.env.REQUESTY_MODEL ?? 'openai/gpt-4o-mini';
 export const requestyReferrer = process.env.REQUESTY_REFERRER ?? '';
 export const requestyTitle = process.env.REQUESTY_TITLE ?? 'actual-ai';
-export const uberllmApiKey = process.env.UBERLLM_API_KEY ?? '';
-export const uberllmBaseURL = process.env.UBERLLM_BASE_URL ?? 'https://api.uberllm.dev/v1';
-export const uberllmModel = process.env.UBERLLM_MODEL ?? 'openai/gpt-4o-mini';
-export const uberllmReferrer = process.env.UBERLLM_REFERRER ?? '';
-export const uberllmTitle = process.env.UBERLLM_TITLE ?? 'actual-ai';
+export const martllmApiKey = process.env.MARTLLM_API_KEY ?? process.env.UBERLLM_API_KEY ?? '';
+export const martllmBaseURL = process.env.MARTLLM_BASE_URL ?? process.env.UBERLLM_BASE_URL ?? 'https://api.martllm.com/v1';
+export const martllmModel = process.env.MARTLLM_MODEL ?? process.env.UBERLLM_MODEL ?? 'openai/gpt-4o-mini';
+export const martllmReferrer = process.env.MARTLLM_REFERRER ?? process.env.UBERLLM_REFERRER ?? '';
+export const martllmTitle = process.env.MARTLLM_TITLE ?? process.env.UBERLLM_TITLE ?? 'actual-ai';
 const parsedLlmTimeoutMs = Number.parseInt(process.env.LLM_TIMEOUT_MS ?? '', 10);
 export const llmTimeoutMs = Number.isFinite(parsedLlmTimeoutMs) && parsedLlmTimeoutMs > 0
   ? parsedLlmTimeoutMs
   : 120_000;
 export const openrouterEnableToolCalling = process.env.OPENROUTER_ENABLE_TOOL_CALLING === 'true';
 export const requestyEnableToolCalling = process.env.REQUESTY_ENABLE_TOOL_CALLING === 'true';
-export const uberllmEnableToolCalling = process.env.UBERLLM_ENABLE_TOOL_CALLING === 'true';
+export const martllmEnableToolCalling = (process.env.MARTLLM_ENABLE_TOOL_CALLING
+  ?? process.env.UBERLLM_ENABLE_TOOL_CALLING) === 'true';
 // Some models reject an explicit temperature (GPT-5 accepts the default of 1 only), so allow
 // overriding it. Unset keeps the previous hardcoded values; "none" leaves it out of the request
 // for models that reject any value (e.g. Claude Opus 5.5).

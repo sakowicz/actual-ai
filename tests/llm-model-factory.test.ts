@@ -17,9 +17,9 @@ describe('LlmModelFactory', () => {
       'https://router.requesty.ai/v1',
       'https://example.com',
       'actual-ai-tests',
-      'uberllm-api-key',
-      'uberllm-model',
-      'https://api.uberllm.dev/v1',
+      'martllm-api-key',
+      'martllm-model',
+      'https://api.martllm.com/v1',
       'https://example.com',
       'actual-ai-tests',
       'https://api.anthropic.com',
@@ -62,11 +62,11 @@ describe('LlmModelFactory', () => {
     expect(model.provider).toEqual('requesty.chat');
   });
 
-  it('should create an UberLLM model (OpenAI-compatible)', () => {
-    const sut = createSut('uberllm');
+  it('should create a MartLLM model (OpenAI-compatible)', () => {
+    const sut = createSut('martllm');
     const model = sut.create();
     expect(model).toBeDefined();
-    expect(model.provider).toEqual('uberllm.chat');
+    expect(model.provider).toEqual('martllm.chat');
   });
 
   it('should create a Google Generative AI model', () => {
