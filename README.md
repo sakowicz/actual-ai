@@ -86,7 +86,7 @@ services:
 #      REQUESTY_REFERRER:  # optional. sent as HTTP-Referer for Requesty analytics
 #      REQUESTY_TITLE:  # optional. default: "actual-ai"
 #      MARTLLM_API_KEY:  # optional. required if you want to use MartLLM (formerly UberLLM; the old UBERLLM_* names and LLM_PROVIDER "uberllm" still work)
-#      MARTLLM_MODEL:  # optional. default is "openai/gpt-4o-mini"
+#      MARTLLM_MODEL:  # optional. default is "google/gemini-3.7-flash"
 #      MARTLLM_BASE_URL:  # optional. default: "https://api.martllm.com/v1"
 #      MARTLLM_REFERRER:  # optional. sent as HTTP-Referer for MartLLM attribution
 #      MARTLLM_TITLE:  # optional. default: "actual-ai"
