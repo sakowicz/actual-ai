@@ -51,13 +51,51 @@ describe('config feature env parsing', () => {
     expect(config.requestyEnableToolCalling).toBe(true);
   });
 
-  test('parses UberLLM tool-calling env value', async () => {
+  test('parses MartLLM tool-calling env value', async () => {
     process.env = {
       ...ORIGINAL_ENV,
-      UBERLLM_ENABLE_TOOL_CALLING: 'true',
+      MARTLLM_ENABLE_TOOL_CALLING: 'true',
     };
 
     const config = await import('../src/config');
-    expect(config.uberllmEnableToolCalling).toBe(true);
+    expect(config.martllmEnableToolCalling).toBe(true);
+  });
+
+  test('defaults MartLLM to api.martllm.com', async () => {
+    process.env = { ...ORIGINAL_ENV, LLM_PROVIDER: 'martllm' };
+    delete process.env.MARTLLM_BASE_URL;
+    delete process.env.UBERLLM_BASE_URL;
+
+    const config = await import('../src/config');
+    expect(config.llmProvider).toBe('martllm');
+    expect(config.martllmBaseURL).toBe('https://api.martllm.com/v1');
+  });
+
+  test('keeps the old UberLLM names working', async () => {
+    process.env = {
+      ...ORIGINAL_ENV,
+      LLM_PROVIDER: 'uberllm',
+      UBERLLM_API_KEY: 'old-key',
+      UBERLLM_MODEL: 'old-model',
+      UBERLLM_BASE_URL: 'https://api.uberllm.dev/v1',
+      UBERLLM_REFERRER: 'https://old.example',
+      UBERLLM_TITLE: 'old-title',
+      UBERLLM_ENABLE_TOOL_CALLING: 'true',
+    };
+    delete process.env.MARTLLM_API_KEY;
+    delete process.env.MARTLLM_MODEL;
+    delete process.env.MARTLLM_BASE_URL;
+    delete process.env.MARTLLM_REFERRER;
+    delete process.env.MARTLLM_TITLE;
+    delete process.env.MARTLLM_ENABLE_TOOL_CALLING;
+
+    const config = await import('../src/config');
+    expect(config.llmProvider).toBe('martllm');
+    expect(config.martllmApiKey).toBe('old-key');
+    expect(config.martllmModel).toBe('old-model');
+    expect(config.martllmBaseURL).toBe('https://api.uberllm.dev/v1');
+    expect(config.martllmReferrer).toBe('https://old.example');
+    expect(config.martllmTitle).toBe('old-title');
+    expect(config.martllmEnableToolCalling).toBe(true);
   });
 });

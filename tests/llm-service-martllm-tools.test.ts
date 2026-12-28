@@ -2,7 +2,7 @@ import { LanguageModel } from 'ai';
 import { LlmModelFactoryI, ToolServiceI } from '../src/types';
 import RateLimiter from '../src/utils/rate-limiter';
 
-describe('LlmService UberLLM tool-calling toggle', () => {
+describe('LlmService MartLLM tool-calling toggle', () => {
   beforeEach(() => {
     jest.resetModules();
   });
@@ -11,7 +11,7 @@ describe('LlmService UberLLM tool-calling toggle', () => {
     jest.restoreAllMocks();
   });
 
-  test('disables tools for uberllm by default', async () => {
+  test('disables tools for martllm by default', async () => {
     const generateTextMock = jest.fn().mockResolvedValue({
       text: '{"type":"existing","categoryId":"abc"}',
     });
@@ -23,8 +23,8 @@ describe('LlmService UberLLM tool-calling toggle', () => {
 
     const llmModelFactory: LlmModelFactoryI = {
       create: () => ({}) as LanguageModel,
-      getProvider: () => 'uberllm',
-      getModelProvider: () => 'uberllm',
+      getProvider: () => 'martllm',
+      getModelProvider: () => 'martllm',
     };
     const rateLimiter = new RateLimiter();
     rateLimiter.executeWithRateLimiting = async <T>(
@@ -48,7 +48,7 @@ describe('LlmService UberLLM tool-calling toggle', () => {
     expect(callOptions.tools).toBeUndefined();
   });
 
-  test('enables tools for uberllm when configured', async () => {
+  test('enables tools for martllm when configured', async () => {
     const generateTextMock = jest.fn().mockResolvedValue({
       text: '{"type":"existing","categoryId":"abc"}',
     });
@@ -60,8 +60,8 @@ describe('LlmService UberLLM tool-calling toggle', () => {
 
     const llmModelFactory: LlmModelFactoryI = {
       create: () => ({}) as LanguageModel,
-      getProvider: () => 'uberllm',
-      getModelProvider: () => 'uberllm',
+      getProvider: () => 'martllm',
+      getModelProvider: () => 'martllm',
     };
     const rateLimiter = new RateLimiter();
     rateLimiter.executeWithRateLimiting = async <T>(
@@ -74,7 +74,7 @@ describe('LlmService UberLLM tool-calling toggle', () => {
     };
 
     const svc = new LlmService(llmModelFactory, rateLimiter, true, toolService, {
-      uberllmEnableToolCalling: true,
+      martllmEnableToolCalling: true,
     });
     await svc.ask('prompt');
 
