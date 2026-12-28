@@ -35,13 +35,22 @@ describe('toFatalProviderError', () => {
     ['429 insufficient_quota', apiError(429, 'You exceeded your current quota, please check your plan and billing details.', '{"error":{"code":"insufficient_quota"}}'), 'quota'],
     ['429 usage limits', apiError(429, 'You have reached your specified API usage limits.'), 'quota'],
     ['400 billing_error', apiError(400, 'Your credit balance is too low to access the Anthropic API.', '{"type":"error","error":{"type":"billing_error"}}'), 'quota'],
-    ['400 invalid API key', apiError(400, 'API key not valid. Please pass a valid API key.', '{"error":{"status":"INVALID_ARGUMENT","message":"invalid api key"}}'), 'auth'],
+    ['400 invalid API key (Gemini)', apiError(400, 'API key not valid. Please pass a valid API key.', '{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT"}}'), 'auth'],
+    ['403 unsupported region (OpenAI)', apiError(403, 'Country, region, or territory not supported', '{"error":{"code":"unsupported_country_region_territory"}}'), 'auth'],
+    ['403 spent key limit (OpenRouter)', apiError(403, 'Key limit exceeded (total limit).'), 'quota'],
+    ['429 daily quota (Gemini)', apiError(429, 'You exceeded your current quota, please check your plan and billing details. Please retry in 34.07s.', '{"error":{"code":429,"status":"RESOURCE_EXHAUSTED","details":[{"violations":[{"quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}]}}'), 'quota'],
+    ['a body-only error type', apiError(400, 'Bad Request', '{"error":{"type":"billing_error"}}'), 'quota'],
   ])('treats %s as fatal', (_label, error, kind) => {
     expect(toFatalProviderError('anthropic', error)?.kind).toBe(kind);
   });
 
   it.each([
     ['429 rate limit', apiError(429, 'Rate limit reached for requests per minute')],
+    ['429 per-minute quota (Gemini)', apiError(429, 'You exceeded your current quota, please check your plan and billing details. Please retry in 34.07s.', '{"error":{"code":429,"status":"RESOURCE_EXHAUSTED","details":[{"violations":[{"quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier"}]}]}}')],
+    ['429 with a billing link (Groq)', apiError(429, 'Rate limit reached for model `llama-3.3-70b-versatile` on tokens per minute (TPM): Limit 12000. Please try again in 7.66s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing')],
+    ['403 moderation (OpenRouter)', apiError(403, 'Your chosen model requires moderation and your input was flagged for "violence".', '{"error":{"code":403,"metadata":{"flagged_input":"Payee: API Key Billing"}}}')],
+    ['403 without a reason', apiError(403, 'Forbidden', '<html>403 Forbidden</html>')],
+    ['400 whose body echoes the prompt', apiError(400, 'Invalid request', '{"error":{"message":"Invalid request"},"input":"* Billing (ID: 1) quota"}')],
     ['500', apiError(500, 'Internal server error')],
     ['529 overloaded', apiError(529, 'Overloaded')],
     ['400 bad request', apiError(400, 'messages: text content blocks must be non-empty')],
