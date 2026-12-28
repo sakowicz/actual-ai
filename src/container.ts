@@ -52,6 +52,7 @@ import {
   martllmModel,
   martllmReferrer,
   martllmTitle,
+  transferPatterns,
   valueSerpApiKey,
 } from './config';
 import ActualAiService from './actual-ai';
@@ -173,7 +174,7 @@ const batchTransactionProcessor = new BatchTransactionProcessor(
   20,
 );
 
-const transactionFilterer = new TransactionFilterer(tagService);
+const transactionFilterer = new TransactionFilterer(tagService, transferPatterns);
 
 const transactionService = new TransactionService(
   actualApiService,

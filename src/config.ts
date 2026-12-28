@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 import fs from 'fs';
 import { parseRateLimitEnv } from './utils/parse-rate-limit-env';
 import { parseTemperatureEnv } from './utils/parse-temperature-env';
+import { parseTransferPatternsEnv } from './utils/parse-transfer-patterns-env';
 
 const defaultPromptTemplate = fs.readFileSync('./src/templates/prompt.hbs', 'utf8').trim();
 
@@ -62,6 +63,7 @@ export const groqApiKey = process.env.GROQ_API_KEY ?? '';
 export const groqModel = process.env.GROQ_MODEL ?? 'llama-3.3-70b-versatile';
 export const groqBaseURL = process.env.GROQ_BASE_URL ?? 'https://api.groq.com/openai/v1';
 export const valueSerpApiKey = process.env.VALUESERP_API_KEY ?? '';
+export const transferPatterns = parseTransferPatternsEnv(process.env.TRANSFER_PATTERNS);
 
 // Optional per-deployment overrides for LLM rate limits.
 // `null` → use provider default; `0` → disable that axis; `>0` → custom limit.
