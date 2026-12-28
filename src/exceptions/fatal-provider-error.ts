@@ -1,7 +1,7 @@
 /**
  * An LLM error that no retry and no later transaction can fix: the provider rejected the API
  * key, or the account is out of quota or credit. Classification stops at the first one and
- * tags nothing.
+ * leaves the remaining transactions untouched.
  *
  * It has no `statusCode` and its message never mentions a rate limit, so RateLimiter never
  * mistakes it for a 429 and retries it.
