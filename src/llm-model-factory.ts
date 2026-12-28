@@ -35,15 +35,15 @@ class LlmModelFactory implements LlmModelFactoryI {
 
   private readonly requestyTitle: string;
 
-  private readonly uberllmApiKey: string;
+  private readonly martllmApiKey: string;
 
-  private readonly uberllmModel: string;
+  private readonly martllmModel: string;
 
-  private readonly uberllmBaseURL: string;
+  private readonly martllmBaseURL: string;
 
-  private readonly uberllmReferrer: string;
+  private readonly martllmReferrer: string;
 
-  private readonly uberllmTitle: string;
+  private readonly martllmTitle: string;
 
   private readonly trustedrouterApiKey: string;
 
@@ -92,11 +92,11 @@ class LlmModelFactory implements LlmModelFactoryI {
     requestyBaseURL: string,
     requestyReferrer: string,
     requestyTitle: string,
-    uberllmApiKey: string,
-    uberllmModel: string,
-    uberllmBaseURL: string,
-    uberllmReferrer: string,
-    uberllmTitle: string,
+    martllmApiKey: string,
+    martllmModel: string,
+    martllmBaseURL: string,
+    martllmReferrer: string,
+    martllmTitle: string,
     trustedrouterApiKey: string,
     trustedrouterModel: string,
     trustedrouterBaseURL: string,
@@ -128,11 +128,11 @@ class LlmModelFactory implements LlmModelFactoryI {
     this.requestyBaseURL = requestyBaseURL;
     this.requestyReferrer = requestyReferrer;
     this.requestyTitle = requestyTitle;
-    this.uberllmApiKey = uberllmApiKey;
-    this.uberllmModel = uberllmModel;
-    this.uberllmBaseURL = uberllmBaseURL;
-    this.uberllmReferrer = uberllmReferrer;
-    this.uberllmTitle = uberllmTitle;
+    this.martllmApiKey = martllmApiKey;
+    this.martllmModel = martllmModel;
+    this.martllmBaseURL = martllmBaseURL;
+    this.martllmReferrer = martllmReferrer;
+    this.martllmTitle = martllmTitle;
     this.trustedrouterApiKey = trustedrouterApiKey;
     this.trustedrouterModel = trustedrouterModel;
     this.trustedrouterBaseURL = trustedrouterBaseURL;
@@ -187,18 +187,18 @@ class LlmModelFactory implements LlmModelFactoryI {
         });
         return requesty(this.requestyModel);
       }
-      case 'uberllm': {
+      case 'martllm': {
         const headers: Record<string, string> = {};
-        if (this.uberllmReferrer) headers['HTTP-Referer'] = this.uberllmReferrer;
-        if (this.uberllmTitle) headers['X-Title'] = this.uberllmTitle;
+        if (this.martllmReferrer) headers['HTTP-Referer'] = this.martllmReferrer;
+        if (this.martllmTitle) headers['X-Title'] = this.martllmTitle;
 
-        const uberllm = createOpenAI({
-          name: 'uberllm',
-          baseURL: this.uberllmBaseURL,
-          apiKey: this.uberllmApiKey,
+        const martllm = createOpenAI({
+          name: 'martllm',
+          baseURL: this.martllmBaseURL,
+          apiKey: this.martllmApiKey,
           headers,
         });
-        return uberllm(this.uberllmModel);
+        return martllm(this.martllmModel);
       }
       case 'trustedrouter': {
         const headers: Record<string, string> = {};

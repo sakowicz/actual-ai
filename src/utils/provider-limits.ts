@@ -31,8 +31,8 @@ export const PROVIDER_LIMITS: Record<string, ProviderLimits> = {
     tokensPerMinute: 60000,
     requestsPerMinute: 120,
   },
-  uberllm: {
-    // UberLLM rate limits vary by model/provider; keep conservative defaults.
+  martllm: {
+    // MartLLM rate limits vary by model/provider; keep conservative defaults.
     tokensPerMinute: 60000,
     requestsPerMinute: 120,
   },

@@ -7,6 +7,7 @@ import {
 import RateLimiter from './utils/rate-limiter';
 import { PROVIDER_LIMITS } from './utils/provider-limits';
 import { parseLlmResponse } from './utils/json-utils';
+import { toFatalProviderError } from './exceptions/fatal-provider-error';
 
 /**
  * AI SDK 4 sends `temperature: 0` when none is given, and some models (e.g. Claude Opus 5.5)
@@ -32,7 +33,7 @@ export default class LlmService implements LlmServiceI {
 
   private readonly requestyEnableToolCalling: boolean;
 
-  private readonly uberllmEnableToolCalling: boolean;
+  private readonly martllmEnableToolCalling: boolean;
 
   private readonly trustedrouterEnableToolCalling: boolean;
 
@@ -48,7 +49,7 @@ export default class LlmService implements LlmServiceI {
       timeoutMs?: number;
       openrouterEnableToolCalling?: boolean;
       requestyEnableToolCalling?: boolean;
-      uberllmEnableToolCalling?: boolean;
+      martllmEnableToolCalling?: boolean;
       trustedrouterEnableToolCalling?: boolean;
       temperature?: number | null;
       requestsPerMinuteOverride?: number | null;
@@ -67,7 +68,7 @@ export default class LlmService implements LlmServiceI {
     this.timeoutMs = options?.timeoutMs ?? 120_000;
     this.openrouterEnableToolCalling = options?.openrouterEnableToolCalling ?? false;
     this.requestyEnableToolCalling = options?.requestyEnableToolCalling ?? false;
-    this.uberllmEnableToolCalling = options?.uberllmEnableToolCalling ?? false;
+    this.martllmEnableToolCalling = options?.martllmEnableToolCalling ?? false;
     this.trustedrouterEnableToolCalling = options?.trustedrouterEnableToolCalling ?? false;
     this.temperature = options?.temperature === null ? undefined : (options?.temperature ?? 0.2);
 
@@ -132,14 +133,21 @@ export default class LlmService implements LlmServiceI {
         const timer = setTimeout(() => controller.abort(), this.timeoutMs);
         const tools = this.supportsToolCalling() ? this.toolService?.getTools() : undefined;
         try {
-          const { text } = await generateText({
-            model: this.model,
-            prompt,
-            temperature: this.temperature,
-            tools,
-            maxSteps: tools ? 3 : 1,
-            abortSignal: controller.signal,
-          });
+          let text: string;
+          try {
+            ({ text } = await generateText({
+              model: this.model,
+              prompt,
+              temperature: this.temperature,
+              tools,
+              maxSteps: tools ? 3 : 1,
+              abortSignal: controller.signal,
+            }));
+          } catch (error) {
+            // A rejected key or an exhausted quota fails every request the same way. Convert it
+            // here, before the RateLimiter sees it, so a quota 429 isn't retried.
+            throw toFatalProviderError(this.provider, error) ?? error;
+          }
 
           // Only wrap parsing/validation errors; transport/provider errors must bubble up so the
           // RateLimiter can apply provider-specific backoff/retry behavior.
@@ -157,8 +165,9 @@ export default class LlmService implements LlmServiceI {
 
   /**
    * Ollama models cannot call tools at all, and OpenAI-compatible gateways (notably OpenRouter,
-   * Requesty, UberLLM and TrustedRouter) do it unreliably enough to produce malformed output.
-   * ToolService stays available either way for searches run before the prompt is built.
+   * Requesty and MartLLM) do it unreliably enough to produce malformed output. ToolService stays
+   * Requesty, MartLLM and TrustedRouter) do it unreliably enough to produce malformed output.
+   * available either way for searches run before the prompt is built.
    */
   private supportsToolCalling(): boolean {
     if (this.provider === 'ollama') {
@@ -170,8 +179,8 @@ export default class LlmService implements LlmServiceI {
     if (this.provider === 'requesty') {
       return this.requestyEnableToolCalling;
     }
-    if (this.provider === 'uberllm') {
-      return this.uberllmEnableToolCalling;
+    if (this.provider === 'martllm') {
+      return this.martllmEnableToolCalling;
     }
     if (this.provider === 'trustedrouter') {
       return this.trustedrouterEnableToolCalling;
