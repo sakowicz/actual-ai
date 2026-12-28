@@ -98,4 +98,14 @@ describe('config feature env parsing', () => {
     expect(config.martllmTitle).toBe('old-title');
     expect(config.martllmEnableToolCalling).toBe(true);
   });
+
+  test('parses TrustedRouter tool-calling env value', async () => {
+    process.env = {
+      ...ORIGINAL_ENV,
+      TRUSTEDROUTER_ENABLE_TOOL_CALLING: 'true',
+    };
+
+    const config = await import('../src/config');
+    expect(config.trustedrouterEnableToolCalling).toBe(true);
+  });
 });

@@ -45,6 +45,16 @@ class LlmModelFactory implements LlmModelFactoryI {
 
   private readonly martllmTitle: string;
 
+  private readonly trustedrouterApiKey: string;
+
+  private readonly trustedrouterModel: string;
+
+  private readonly trustedrouterBaseURL: string;
+
+  private readonly trustedrouterReferrer: string;
+
+  private readonly trustedrouterTitle: string;
+
   private readonly anthropicBaseURL: string;
 
   private readonly anthropicApiKey: string;
@@ -87,6 +97,11 @@ class LlmModelFactory implements LlmModelFactoryI {
     martllmBaseURL: string,
     martllmReferrer: string,
     martllmTitle: string,
+    trustedrouterApiKey: string,
+    trustedrouterModel: string,
+    trustedrouterBaseURL: string,
+    trustedrouterReferrer: string,
+    trustedrouterTitle: string,
     anthropicBaseURL: string,
     anthropicApiKey: string,
     anthropicModel: string,
@@ -118,6 +133,11 @@ class LlmModelFactory implements LlmModelFactoryI {
     this.martllmBaseURL = martllmBaseURL;
     this.martllmReferrer = martllmReferrer;
     this.martllmTitle = martllmTitle;
+    this.trustedrouterApiKey = trustedrouterApiKey;
+    this.trustedrouterModel = trustedrouterModel;
+    this.trustedrouterBaseURL = trustedrouterBaseURL;
+    this.trustedrouterReferrer = trustedrouterReferrer;
+    this.trustedrouterTitle = trustedrouterTitle;
     this.anthropicBaseURL = anthropicBaseURL;
     this.anthropicApiKey = anthropicApiKey;
     this.anthropicModel = anthropicModel;
@@ -179,6 +199,19 @@ class LlmModelFactory implements LlmModelFactoryI {
           headers,
         });
         return martllm(this.martllmModel);
+      }
+      case 'trustedrouter': {
+        const headers: Record<string, string> = {};
+        if (this.trustedrouterReferrer) headers['HTTP-Referer'] = this.trustedrouterReferrer;
+        if (this.trustedrouterTitle) headers['X-Title'] = this.trustedrouterTitle;
+
+        const trustedrouter = createOpenAI({
+          name: 'trustedrouter',
+          baseURL: this.trustedrouterBaseURL,
+          apiKey: this.trustedrouterApiKey,
+          headers,
+        });
+        return trustedrouter(this.trustedrouterModel);
       }
       case 'anthropic': {
         const anthropic = createAnthropic({

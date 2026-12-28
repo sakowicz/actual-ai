@@ -35,6 +35,8 @@ export default class LlmService implements LlmServiceI {
 
   private readonly martllmEnableToolCalling: boolean;
 
+  private readonly trustedrouterEnableToolCalling: boolean;
+
   /** `undefined` only with LLM_TEMPERATURE=none, where the model is wrapped to omit it. */
   private readonly temperature: number | undefined;
 
@@ -48,6 +50,7 @@ export default class LlmService implements LlmServiceI {
       openrouterEnableToolCalling?: boolean;
       requestyEnableToolCalling?: boolean;
       martllmEnableToolCalling?: boolean;
+      trustedrouterEnableToolCalling?: boolean;
       temperature?: number | null;
       requestsPerMinuteOverride?: number | null;
       tokensPerMinuteOverride?: number | null;
@@ -66,6 +69,7 @@ export default class LlmService implements LlmServiceI {
     this.openrouterEnableToolCalling = options?.openrouterEnableToolCalling ?? false;
     this.requestyEnableToolCalling = options?.requestyEnableToolCalling ?? false;
     this.martllmEnableToolCalling = options?.martllmEnableToolCalling ?? false;
+    this.trustedrouterEnableToolCalling = options?.trustedrouterEnableToolCalling ?? false;
     this.temperature = options?.temperature === null ? undefined : (options?.temperature ?? 0.2);
 
     // Resolve effective rate limits per axis with trichotomy:
@@ -162,6 +166,7 @@ export default class LlmService implements LlmServiceI {
   /**
    * Ollama models cannot call tools at all, and OpenAI-compatible gateways (notably OpenRouter,
    * Requesty and MartLLM) do it unreliably enough to produce malformed output. ToolService stays
+   * Requesty, MartLLM and TrustedRouter) do it unreliably enough to produce malformed output.
    * available either way for searches run before the prompt is built.
    */
   private supportsToolCalling(): boolean {
@@ -176,6 +181,9 @@ export default class LlmService implements LlmServiceI {
     }
     if (this.provider === 'martllm') {
       return this.martllmEnableToolCalling;
+    }
+    if (this.provider === 'trustedrouter') {
+      return this.trustedrouterEnableToolCalling;
     }
     return true;
   }
