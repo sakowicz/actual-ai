@@ -11,6 +11,7 @@ import {
 import { isFeatureEnabled } from '../config';
 import { transformRulesToDescriptions } from '../utils/rule-utils';
 import TagService from './tag-service';
+import FatalProviderError from '../exceptions/fatal-provider-error';
 
 /**
  * A rule reply counts only when it names a rule from the prompt, and then that
@@ -105,6 +106,8 @@ class TransactionProcessor {
         this.tagService.addNotGuessedTag(transaction.notes ?? ''),
       );
     } catch (error) {
+      // Every remaining transaction would fail the same way, so stop without tagging this one.
+      if (error instanceof FatalProviderError) throw error;
       console.error(`Error processing transaction ${transaction.id}:`, error);
       await this.actualApiService.updateTransactionNotes(
         transaction.id,

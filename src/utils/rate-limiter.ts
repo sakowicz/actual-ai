@@ -1,3 +1,5 @@
+import FatalProviderError from '../exceptions/fatal-provider-error';
+
 // Define a custom error type for API rate limiting errors
 interface RateLimitError extends Error {
   statusCode?: number;
@@ -164,6 +166,8 @@ class RateLimiter {
   }
 
   private isRateLimitError(error: unknown): boolean {
+    // An exhausted quota can arrive as a 429, but waiting won't fix it.
+    if (error instanceof FatalProviderError) return false;
     if (error instanceof Error) {
       // Check for common rate limit status codes and messages
       const rateLimitError = error as Partial<RateLimitError>;
