@@ -3,6 +3,7 @@ import {
 } from './types';
 import { formatError } from './utils/error-utils';
 import { isFeatureEnabled } from './config';
+import FatalProviderError from './exceptions/fatal-provider-error';
 
 class ActualAiService implements ActualAiServiceI {
   private readonly transactionService: TransactionServiceI;
@@ -38,7 +39,10 @@ class ActualAiService implements ActualAiServiceI {
       try {
         await this.transactionService.processTransactions();
       } catch (error) {
-        if (this.isRateLimitError(error)) {
+        if (error instanceof FatalProviderError) {
+          console.error(`Classification stopped: ${error.message}`);
+          console.error('No transactions were tagged in this run. The next scheduled run will try again.');
+        } else if (this.isRateLimitError(error)) {
           console.error('Rate limit reached during transaction processing. Consider:');
           console.error('1. Adjusting rate limits in provider-limits.ts');
           console.error('2. Switching to a provider with higher limits');

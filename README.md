@@ -29,6 +29,8 @@ The app sends requests to the LLM to classify transactions based on their descri
 
 #### ❌ When a transaction cannot be classified, it is marked in Notes as "not guessed," and it will not be classified again.
 
+If the provider rejects the API key (HTTP 401 or 403) or reports the account is out of quota or credit, the run stops at the first such error and leaves every transaction as it was. The next scheduled run tries again.
+
 #### ✅ Every guessed transaction is marked as guessed in notes, so you can review the classification.
 
 #### 🌱 Suggest and create new categories for transactions that don't fit existing ones
