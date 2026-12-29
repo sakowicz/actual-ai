@@ -41,7 +41,7 @@ class ActualAiService implements ActualAiServiceI {
       } catch (error) {
         if (error instanceof FatalProviderError) {
           console.error(`Classification stopped: ${error.message}`);
-          console.error('No transactions were tagged in this run. The next scheduled run will try again.');
+          console.error('The remaining transactions were left untouched. The next scheduled run will try again.');
         } else if (this.isRateLimitError(error)) {
           console.error('Rate limit reached during transaction processing. Consider:');
           console.error('1. Adjusting rate limits in provider-limits.ts');
