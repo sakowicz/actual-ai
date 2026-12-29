@@ -113,6 +113,7 @@ services:
 #      NODE_TLS_REJECT_UNAUTHORIZED: 0 # optional. required if you have trouble connecting to Actual server 
 #      NOT_GUESSED_TAG: '#actual-ai-miss' # optional. keep the quotes: YAML reads an unquoted # as a comment
 #      GUESSED_TAG: '#actual-ai' # optional. keep the quotes
+#      TRANSFER_PATTERNS: '["online transfer", "autopay"]' # optional. leave matching transactions alone, see "Skipping Transfers"
 ```
 
 ## OpenID servers
@@ -150,6 +151,21 @@ Available features:
 - `dryRun` - Run in dry run mode (off unless listed)
 - `rerunMissedTransactions` - Re-process transactions previously marked as unclassified
 - `disableRateLimiter` - Disable Rate Limiter
+
+## Skipping Transfers
+
+Transactions that Actual has linked as transfers are never classified. A card payment or a transfer
+that was imported without being linked looks like any other transaction, so the LLM gives it a
+category. Set `TRANSFER_PATTERNS` to leave these alone until you link them with **Make transfer**:
+
+```
+TRANSFER_PATTERNS='["online transfer", "autopay", "payment thank you", "#transfer"]'
+```
+
+It is a JSON array of regular expressions, matched case-insensitively against the imported payee, the
+payee name and the notes. Matching transactions are skipped without being tagged. A tag such as
+`#transfer` lets you mark single transactions, for example a transfer to an account that isn't in
+your budget. There are no patterns by default, since the wording differs between banks.
 
 ## Scheduling
 

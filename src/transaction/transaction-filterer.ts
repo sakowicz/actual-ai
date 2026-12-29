@@ -1,13 +1,16 @@
 import { TransactionEntity } from '@actual-app/core/src/types/models';
-import { APIAccountEntity } from '@actual-app/core/src/server/api-models';
+import { APIAccountEntity, APIPayeeEntity } from '@actual-app/core/src/server/api-models';
 import { isFeatureEnabled } from '../config';
 import TagService from './tag-service';
 
 class TransactionFilterer {
   private readonly tagService: TagService;
 
-  constructor(tagService: TagService) {
+  private readonly transferPatterns: RegExp[];
+
+  constructor(tagService: TagService, transferPatterns: RegExp[] = []) {
     this.tagService = tagService;
+    this.transferPatterns = transferPatterns;
   }
 
   private applyFilter(
@@ -24,9 +27,20 @@ class TransactionFilterer {
     return transactions.filter((transaction) => filterFn(transaction));
   }
 
+  /** True when the imported payee, the payee name or the notes match a configured pattern. */
+  private matchesTransferPattern(
+    transaction: TransactionEntity,
+    payeeNames: Map<string, string>,
+  ): boolean {
+    const payeeName = transaction.payee ? payeeNames.get(transaction.payee) : undefined;
+    return [transaction.imported_payee, payeeName, transaction.notes]
+      .some((text) => !!text && this.transferPatterns.some((pattern) => pattern.test(text)));
+  }
+
   public filterUncategorized(
     transactions: TransactionEntity[],
     accounts: APIAccountEntity[],
+    payees: APIPayeeEntity[],
   ): TransactionEntity[] {
     console.log(`All transactions count: ${transactions.length}`);
     console.log(`All accounts: ${accounts.length}`);
@@ -48,6 +62,13 @@ class TransactionFilterer {
       filteredTransactions,
       (transaction) => transaction.transfer_id === null || transaction.transfer_id === undefined,
       'Is a transfer',
+    );
+
+    const payeeNames = new Map(payees.map((payee) => [payee.id, payee.name]));
+    filteredTransactions = this.applyFilter(
+      filteredTransactions,
+      (transaction) => !this.matchesTransferPattern(transaction, payeeNames),
+      'Matches TRANSFER_PATTERNS',
     );
 
     filteredTransactions = this.applyFilter(
