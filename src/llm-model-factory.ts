@@ -45,6 +45,12 @@ class LlmModelFactory implements LlmModelFactoryI {
 
   private readonly martllmTitle: string;
 
+  private readonly aiApiKey: string;
+
+  private readonly aiApiModel: string;
+
+  private readonly aiApiBaseURL: string;
+
   private readonly anthropicBaseURL: string;
 
   private readonly anthropicApiKey: string;
@@ -87,6 +93,9 @@ class LlmModelFactory implements LlmModelFactoryI {
     martllmBaseURL: string,
     martllmReferrer: string,
     martllmTitle: string,
+    aiApiKey: string,
+    aiApiModel: string,
+    aiApiBaseURL: string,
     anthropicBaseURL: string,
     anthropicApiKey: string,
     anthropicModel: string,
@@ -118,6 +127,9 @@ class LlmModelFactory implements LlmModelFactoryI {
     this.martllmBaseURL = martllmBaseURL;
     this.martllmReferrer = martllmReferrer;
     this.martllmTitle = martllmTitle;
+    this.aiApiKey = aiApiKey;
+    this.aiApiModel = aiApiModel;
+    this.aiApiBaseURL = aiApiBaseURL;
     this.anthropicBaseURL = anthropicBaseURL;
     this.anthropicApiKey = anthropicApiKey;
     this.anthropicModel = anthropicModel;
@@ -179,6 +191,14 @@ class LlmModelFactory implements LlmModelFactoryI {
           headers,
         });
         return martllm(this.martllmModel);
+      }
+      case 'aiapi-network': {
+        const aiApi = createOpenAI({
+          name: 'aiapi-network',
+          baseURL: this.aiApiBaseURL,
+          apiKey: this.aiApiKey,
+        });
+        return aiApi(this.aiApiModel);
       }
       case 'anthropic': {
         const anthropic = createAnthropic({

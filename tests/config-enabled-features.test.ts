@@ -71,6 +71,31 @@ describe('config feature env parsing', () => {
     expect(config.martllmBaseURL).toBe('https://api.martllm.com/v1');
   });
 
+  test('parses AI API tool-calling env value and defaults', async () => {
+    process.env = {
+      ...ORIGINAL_ENV,
+      LLM_PROVIDER: 'aiapi-network',
+      AI_API_ENABLE_TOOL_CALLING: 'true',
+    };
+    delete process.env.AI_API_BASE_URL;
+    delete process.env.AI_API_MODEL;
+
+    const config = await import('../src/config');
+    expect(config.llmProvider).toBe('aiapi-network');
+    expect(config.aiApiBaseURL).toBe('https://api.aiapi.network/v1');
+    expect(config.aiApiModel).toBe('deepseek-v4.1-flash');
+    expect(config.aiApiEnableToolCalling).toBe(true);
+  });
+
+  test('does not select AI API from AI_API_KEY alone', async () => {
+    process.env = { ...ORIGINAL_ENV, AI_API_KEY: 'some-key' };
+    delete process.env.LLM_PROVIDER;
+    delete process.env.OPENROUTER_API_KEY;
+
+    const config = await import('../src/config');
+    expect(config.llmProvider).toBe('openai');
+  });
+
   test('keeps the old UberLLM names working', async () => {
     process.env = {
       ...ORIGINAL_ENV,
