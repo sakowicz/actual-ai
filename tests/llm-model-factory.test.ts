@@ -22,6 +22,9 @@ describe('LlmModelFactory', () => {
       'https://api.martllm.com/v1',
       'https://example.com',
       'actual-ai-tests',
+      'quicksilverpro-api-key',
+      'quicksilverpro-model',
+      'https://api.quicksilverpro.io/v1',
       'https://api.anthropic.com',
       'anthropic-api-key',
       'anthropic-model',
@@ -67,6 +70,13 @@ describe('LlmModelFactory', () => {
     const model = sut.create();
     expect(model).toBeDefined();
     expect(model.provider).toEqual('martllm.chat');
+  });
+
+  it('should create a QuickSilver Pro model (OpenAI-compatible)', () => {
+    const sut = createSut('quicksilverpro');
+    const model = sut.create();
+    expect(model).toBeDefined();
+    expect(model.provider).toEqual('quicksilverpro.chat');
   });
 
   it('should create a Google Generative AI model', () => {

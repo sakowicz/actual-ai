@@ -51,6 +51,16 @@ describe('config feature env parsing', () => {
     expect(config.requestyEnableToolCalling).toBe(true);
   });
 
+  test('parses QuickSilver Pro tool-calling env value', async () => {
+    process.env = {
+      ...ORIGINAL_ENV,
+      QUICKSILVERPRO_ENABLE_TOOL_CALLING: 'true',
+    };
+
+    const config = await import('../src/config');
+    expect(config.quicksilverproEnableToolCalling).toBe(true);
+  });
+
   test('parses MartLLM tool-calling env value', async () => {
     process.env = {
       ...ORIGINAL_ENV,

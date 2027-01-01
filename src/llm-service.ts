@@ -35,6 +35,8 @@ export default class LlmService implements LlmServiceI {
 
   private readonly martllmEnableToolCalling: boolean;
 
+  private readonly quicksilverproEnableToolCalling: boolean;
+
   /** `undefined` only with LLM_TEMPERATURE=none, where the model is wrapped to omit it. */
   private readonly temperature: number | undefined;
 
@@ -48,6 +50,7 @@ export default class LlmService implements LlmServiceI {
       openrouterEnableToolCalling?: boolean;
       requestyEnableToolCalling?: boolean;
       martllmEnableToolCalling?: boolean;
+      quicksilverproEnableToolCalling?: boolean;
       temperature?: number | null;
       requestsPerMinuteOverride?: number | null;
       tokensPerMinuteOverride?: number | null;
@@ -66,6 +69,7 @@ export default class LlmService implements LlmServiceI {
     this.openrouterEnableToolCalling = options?.openrouterEnableToolCalling ?? false;
     this.requestyEnableToolCalling = options?.requestyEnableToolCalling ?? false;
     this.martllmEnableToolCalling = options?.martllmEnableToolCalling ?? false;
+    this.quicksilverproEnableToolCalling = options?.quicksilverproEnableToolCalling ?? false;
     this.temperature = options?.temperature === null ? undefined : (options?.temperature ?? 0.2);
 
     // Resolve effective rate limits per axis with trichotomy:
@@ -176,6 +180,9 @@ export default class LlmService implements LlmServiceI {
     }
     if (this.provider === 'martllm') {
       return this.martllmEnableToolCalling;
+    }
+    if (this.provider === 'quicksilverpro') {
+      return this.quicksilverproEnableToolCalling;
     }
     return true;
   }

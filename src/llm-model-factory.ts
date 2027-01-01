@@ -45,6 +45,12 @@ class LlmModelFactory implements LlmModelFactoryI {
 
   private readonly martllmTitle: string;
 
+  private readonly quicksilverproApiKey: string;
+
+  private readonly quicksilverproModel: string;
+
+  private readonly quicksilverproBaseURL: string;
+
   private readonly anthropicBaseURL: string;
 
   private readonly anthropicApiKey: string;
@@ -87,6 +93,9 @@ class LlmModelFactory implements LlmModelFactoryI {
     martllmBaseURL: string,
     martllmReferrer: string,
     martllmTitle: string,
+    quicksilverproApiKey: string,
+    quicksilverproModel: string,
+    quicksilverproBaseURL: string,
     anthropicBaseURL: string,
     anthropicApiKey: string,
     anthropicModel: string,
@@ -118,6 +127,9 @@ class LlmModelFactory implements LlmModelFactoryI {
     this.martllmBaseURL = martllmBaseURL;
     this.martllmReferrer = martllmReferrer;
     this.martllmTitle = martllmTitle;
+    this.quicksilverproApiKey = quicksilverproApiKey;
+    this.quicksilverproModel = quicksilverproModel;
+    this.quicksilverproBaseURL = quicksilverproBaseURL;
     this.anthropicBaseURL = anthropicBaseURL;
     this.anthropicApiKey = anthropicApiKey;
     this.anthropicModel = anthropicModel;
@@ -179,6 +191,14 @@ class LlmModelFactory implements LlmModelFactoryI {
           headers,
         });
         return martllm(this.martllmModel);
+      }
+      case 'quicksilverpro': {
+        const quicksilverpro = createOpenAI({
+          name: 'quicksilverpro',
+          baseURL: this.quicksilverproBaseURL,
+          apiKey: this.quicksilverproApiKey,
+        });
+        return quicksilverpro(this.quicksilverproModel);
       }
       case 'anthropic': {
         const anthropic = createAnthropic({
