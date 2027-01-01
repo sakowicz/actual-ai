@@ -35,6 +35,9 @@ export const martllmBaseURL = process.env.MARTLLM_BASE_URL ?? process.env.UBERLL
 export const martllmModel = process.env.MARTLLM_MODEL ?? process.env.UBERLLM_MODEL ?? 'google/gemini-3.7-flash';
 export const martllmReferrer = process.env.MARTLLM_REFERRER ?? process.env.UBERLLM_REFERRER ?? '';
 export const martllmTitle = process.env.MARTLLM_TITLE ?? process.env.UBERLLM_TITLE ?? 'actual-ai';
+export const quicksilverproApiKey = process.env.QUICKSILVERPRO_API_KEY ?? '';
+export const quicksilverproBaseURL = process.env.QUICKSILVERPRO_BASE_URL ?? 'https://api.quicksilverpro.io/v1';
+export const quicksilverproModel = process.env.QUICKSILVERPRO_MODEL ?? 'deepseek-v4.1-flash-1214';
 const parsedLlmTimeoutMs = Number.parseInt(process.env.LLM_TIMEOUT_MS ?? '', 10);
 export const llmTimeoutMs = Number.isFinite(parsedLlmTimeoutMs) && parsedLlmTimeoutMs > 0
   ? parsedLlmTimeoutMs
@@ -43,6 +46,7 @@ export const openrouterEnableToolCalling = process.env.OPENROUTER_ENABLE_TOOL_CA
 export const requestyEnableToolCalling = process.env.REQUESTY_ENABLE_TOOL_CALLING === 'true';
 export const martllmEnableToolCalling = (process.env.MARTLLM_ENABLE_TOOL_CALLING
   ?? process.env.UBERLLM_ENABLE_TOOL_CALLING) === 'true';
+export const quicksilverproEnableToolCalling = process.env.QUICKSILVERPRO_ENABLE_TOOL_CALLING === 'true';
 // Some models reject an explicit temperature (GPT-5 accepts the default of 1 only), so allow
 // overriding it. Unset keeps the previous hardcoded values; "none" leaves it out of the request
 // for models that reject any value (e.g. Claude Opus 5.5).

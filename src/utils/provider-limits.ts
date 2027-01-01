@@ -36,6 +36,11 @@ export const PROVIDER_LIMITS: Record<string, ProviderLimits> = {
     tokensPerMinute: 60000,
     requestsPerMinute: 120,
   },
+  quicksilverpro: {
+    // QuickSilver Pro rate limits vary by model; keep conservative defaults.
+    tokensPerMinute: 60000,
+    requestsPerMinute: 120,
+  },
   ollama: {
     tokensPerMinute: 10000, // This is a local model, so limits depend on your hardware
     requestsPerMinute: 50,
