@@ -15,7 +15,7 @@
 This is a project that allows you to categorize uncategorized transactions
 for [Actual Budget](https://actualbudget.org/)
 using [OpenAI](https://openai.com/api/pricing/), [Anthropic](https://www.anthropic.com/pricing#anthropic-api), [Google Generative AI](https://ai.google/discover/generativeai/), [Ollama](https://github.com/ollama/ollama)
-or any other compatible API (including OpenRouter, Requesty and MartLLM).
+or any other compatible API (including OpenRouter, Requesty, MartLLM and AI API).
 
 ## 🌟 Features
 
@@ -70,7 +70,7 @@ services:
       ACTUAL_PASSWORD: your_actual_password # or ACTUAL_SESSION_TOKEN, see below
       ACTUAL_BUDGET_ID: your_actual_budget_sync_id # This is the ID from Settings → Show advanced settings → Sync ID
       CLASSIFICATION_SCHEDULE_CRON: 0 */4 * * * # How often to run classification.
-      LLM_PROVIDER: openai # Can be "openai", "openrouter", "requesty", "martllm", "anthropic", "google-generative-ai", "ollama" or "groq"
+      LLM_PROVIDER: openai # Can be "openai", "openrouter", "requesty", "martllm", "aiapi-network", "anthropic", "google-generative-ai", "ollama" or "groq"
       FEATURES: '["classifyOnStartup", "syncAccountsBeforeClassify", "suggestNewCategories"]'
 #      TZ: America/New_York # optional. time zone for CLASSIFICATION_SCHEDULE_CRON, UTC if not set
 #      VALUESERP_API_KEY: your_valueserp_api_key # API key for ValueSerp, required if webSearch tool is enabled
@@ -92,10 +92,14 @@ services:
 #      MARTLLM_BASE_URL:  # optional. default: "https://api.martllm.com/v1"
 #      MARTLLM_REFERRER:  # optional. sent as HTTP-Referer for MartLLM attribution
 #      MARTLLM_TITLE:  # optional. default: "actual-ai"
+#      AI_API_KEY:  # optional. required if you want to use AI API (aiapi.network), get a key at https://aiapi.network/keys
+#      AI_API_MODEL:  # optional. default is "deepseek-v4.1-flash"
+#      AI_API_BASE_URL:  # optional. default: "https://api.aiapi.network/v1"
 #      LLM_TIMEOUT_MS:  # optional. request timeout in ms for LLM calls, default: 120000
 #      OPENROUTER_ENABLE_TOOL_CALLING:  # optional. "true" to allow model tool-calling on openrouter, default: false
 #      REQUESTY_ENABLE_TOOL_CALLING:  # optional. "true" to allow model tool-calling on requesty, default: false
 #      MARTLLM_ENABLE_TOOL_CALLING:  # optional. "true" to allow model tool-calling on martllm, default: false
+#      AI_API_ENABLE_TOOL_CALLING:  # optional. "true" to allow model tool-calling on aiapi-network, default: false
 #      LLM_TEMPERATURE:  # optional. temperature for LLM calls, e.g. 1 for models that reject other values, or "none" to leave it out for models that reject any value (e.g. Claude Opus 5.5)
 #      ANTHROPIC_API_KEY:  # optional. required if you want to use the Anthropic API
 #      ANTHROPIC_MODEL:  # optional. required if you want to use a specific model, default is "claude-3-5-sonnet-latest"
@@ -215,6 +219,12 @@ And to `LLM_PROVIDER=martllm`; re-enable it with:
 
 ```
 MARTLLM_ENABLE_TOOL_CALLING=true
+```
+
+And to `LLM_PROVIDER=aiapi-network`; re-enable it with:
+
+```
+AI_API_ENABLE_TOOL_CALLING=true
 ```
 
 ## Customizing the Prompt

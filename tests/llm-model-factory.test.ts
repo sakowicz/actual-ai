@@ -22,6 +22,9 @@ describe('LlmModelFactory', () => {
       'https://api.martllm.com/v1',
       'https://example.com',
       'actual-ai-tests',
+      'ai-api-key',
+      'ai-api-model',
+      'https://api.aiapi.network/v1',
       'https://api.anthropic.com',
       'anthropic-api-key',
       'anthropic-model',
@@ -67,6 +70,14 @@ describe('LlmModelFactory', () => {
     const model = sut.create();
     expect(model).toBeDefined();
     expect(model.provider).toEqual('martllm.chat');
+  });
+
+  it('should create an AI API model (OpenAI-compatible)', () => {
+    const sut = createSut('aiapi-network');
+    const model = sut.create();
+    expect(model).toBeDefined();
+    expect(model.provider).toEqual('aiapi-network.chat');
+    expect(model.modelId).toEqual('ai-api-model');
   });
 
   it('should create a Google Generative AI model', () => {
