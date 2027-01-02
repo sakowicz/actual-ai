@@ -63,6 +63,8 @@ export const groqApiKey = process.env.GROQ_API_KEY ?? '';
 export const groqModel = process.env.GROQ_MODEL ?? 'llama-3.3-70b-versatile';
 export const groqBaseURL = process.env.GROQ_BASE_URL ?? 'https://api.groq.com/openai/v1';
 export const valueSerpApiKey = process.env.VALUESERP_API_KEY ?? '';
+export const searchProvider = process.env.SEARCH_PROVIDER || 'valueserp';
+export const searchProviderUrl = process.env.SEARCH_PROVIDER_URL ?? '';
 export const transferPatterns = parseTransferPatternsEnv(process.env.TRANSFER_PATTERNS);
 
 // Optional per-deployment overrides for LLM rate limits.

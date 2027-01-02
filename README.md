@@ -311,3 +311,8 @@ Dry run messages will show:
 - Which rules would be applied
 - What new categories would be created
 - How many transactions would be affected by each change
+
+## Self-hosted web search (SearXNG)
+
+Set `SEARCH_PROVIDER=searxng` and `SEARCH_PROVIDER_URL` to your instance. No ValueSerp key is needed.
+SearXNG must have `json` listed under `search.formats` in `settings.yml`, or requests return 403.
