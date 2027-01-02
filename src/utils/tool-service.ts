@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { tool, Tool } from 'ai';
 import { ToolServiceI } from '../types';
 import { getEnabledTools } from '../config';
+import { searxngSearch } from './search-providers';
 
 interface SearchResult {
   title: string;
@@ -28,8 +29,14 @@ export default class ToolService implements ToolServiceI {
 
   private readonly webSearchCache = new Map<string, CachedSearchResult>();
 
-  constructor(valueSerpApiKey: string) {
+  private readonly searchProvider: string;
+
+  private readonly searchProviderUrl: string;
+
+  constructor(valueSerpApiKey: string, searchProvider = 'valueserp', searchProviderUrl = '') {
     this.valueSerpApiKey = valueSerpApiKey;
+    this.searchProvider = searchProvider;
+    this.searchProviderUrl = searchProviderUrl;
   }
 
   /**
@@ -47,7 +54,7 @@ export default class ToolService implements ToolServiceI {
         unavailableMessage: 'Search unavailable',
         searchTypeLabel: 'web search',
         executor: async (normalizedQuery) => {
-          if (!this.valueSerpApiKey) return 'Search unavailable';
+          if (!this.isSearchConfigured()) return 'Search unavailable';
           const results = await this.performSearch(normalizedQuery);
           return this.formatSearchResults(results);
         },
@@ -76,7 +83,7 @@ export default class ToolService implements ToolServiceI {
             unavailableMessage: 'Search unavailable',
             searchTypeLabel: 'web search',
             executor: async (normalizedQuery) => {
-              if (!this.valueSerpApiKey) return 'Search unavailable';
+              if (!this.isSearchConfigured()) return 'Search unavailable';
               const results = await this.performSearch(normalizedQuery);
               return this.formatSearchResults(results);
             },
@@ -86,6 +93,12 @@ export default class ToolService implements ToolServiceI {
     }
 
     return tools;
+  }
+
+  private isSearchConfigured(): boolean {
+    return this.searchProvider === 'searxng'
+      ? Boolean(this.searchProviderUrl)
+      : Boolean(this.valueSerpApiKey);
   }
 
   private normalizeQuery(query: string): string {
@@ -157,6 +170,10 @@ export default class ToolService implements ToolServiceI {
   }
 
   private async performSearch(query: string): Promise<OrganicResults> {
+    if (this.searchProvider === 'searxng') {
+      return searxngSearch(this.searchProviderUrl, query);
+    }
+
     const params = new URLSearchParams({
       api_key: this.valueSerpApiKey,
       q: query,

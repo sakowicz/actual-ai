@@ -54,6 +54,8 @@ import {
   martllmTitle,
   transferPatterns,
   valueSerpApiKey,
+  searchProvider,
+  searchProviderUrl,
 } from './config';
 import ActualAiService from './actual-ai';
 import PromptGenerator from './prompt-generator';
@@ -73,7 +75,9 @@ import RateLimiter from './utils/rate-limiter';
 
 // Create tool service if API key is available and tools are enabled
 export function createToolService(): ToolService | undefined {
-  return getEnabledTools().length > 0 ? new ToolService(valueSerpApiKey) : undefined;
+  return getEnabledTools().length > 0
+    ? new ToolService(valueSerpApiKey, searchProvider, searchProviderUrl)
+    : undefined;
 }
 
 const toolService = createToolService();
